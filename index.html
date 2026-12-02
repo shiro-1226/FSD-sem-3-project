@@ -1,0 +1,294 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StockSense | Inventory Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!------------------------------------------------------- LOGIN PAGE ---------------------------------------------->
+    <section id="login-page" class="login-page">
+        <div class="login-card">
+            <h1>Stock<span>Sense</span></h1>
+            <p class="muted">Retail Inventory Management System</p>
+
+            <label for="username">Username</label>
+            <input type="text" id="username" placeholder="Enter username">
+
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Enter password">
+
+            <label for="role">Login as</label>
+            <select id="role">
+                <option value="manager">Manager</option>
+                <option value="staff">Staff</option>
+            </select>
+
+            <button onclick="login()">Login</button>
+            <p id="login-message" class="message"></p>
+
+            <p class="demo-note">
+                Demo: manager / 1234 or staff / 1234
+            </p>
+        </div>
+    </section>
+
+    <!-- MAIN WEBSITE -->
+    <div id="app" class="app hidden">
+
+        <aside class="sidebar">
+            <h2>Stock<span>Sense</span></h2>
+            <p class="sidebar-label">MAIN MENU</p>
+
+            <a href="#" class="nav-link active" onclick="showPage('dashboard', this)">Dashboard</a>
+            <a href="#" class="nav-link" onclick="showPage('products', this)">Products</a>
+            <a href="#" class="nav-link" onclick="showPage('sales', this)">Sales</a>
+            <a href="#" class="nav-link manager-only" onclick="showPage('suppliers', this)">Suppliers</a>
+            <a href="#" class="nav-link manager-only" onclick="showPage('database', this)">Database</a>
+            <a href="#" class="nav-link manager-only" onclick="showPage('analysis', this)">EDA / Analysis</a>
+
+            <div class="sidebar-bottom">
+                <p id="logged-user">Logged in</p>
+                <button class="logout-button" onclick="logout()">Logout</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <p class="muted">Retail Inventory Management</p>
+                    <h2 id="page-heading">Dashboard</h2>
+                </div>
+                <span id="role-label" class="role-label">Manager</span>
+            </header>
+
+            <!-- DASHBOARD -->
+            <section id="dashboard" class="page active-page">
+                <h2 id="welcome-heading">Welcome!</h2>
+                <p class="muted" id="welcome-text">Here is your store overview.</p>
+
+                <!----------------------------- MANAGER DASHBOARD ------------------------------------------------->
+                <div id="manager-dashboard">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <p>Total Products</p>
+                            <h2>120</h2>
+                            <small>Products in catalogue</small>
+                        </div>
+                        <div class="stat-card">
+                            <p>Available Stock</p>
+                            <h2>2,450</h2>
+                            <small>Units currently available</small>
+                        </div>
+                        <div class="stat-card warning-card">
+                            <p>Low Stock Items</p>
+                            <h2>08</h2>
+                            <small>Need restocking</small>
+                        </div>
+                        <div class="stat-card">
+                            <p>Today's Sales</p>
+                            <h2>₹18,500</h2>
+                            <small>Sample dashboard figure</small>
+                        </div>
+                    </div>
+
+                    <div class="content-card">
+                        <h3>Low Stock Alerts</h3>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Current Stock</th>
+                                    <th>Reorder Level</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Wireless Mouse</td>
+                                    <td>5</td>
+                                    <td>15</td>
+                                    <td><span class="status low">Low Stock</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Keyboard</td>
+                                    <td>8</td>
+                                    <td>20</td>
+                                    <td><span class="status low">Low Stock</span></td>
+                                </tr>
+                                <tr>
+                                    <td>USB Cable</td>
+                                    <td>12</td>
+                                    <td>10</td>
+                                    <td><span class="status good">Available</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="content-card">
+                        <h3>Manager's Overview</h3>
+                        <p>Monitor inventory levels, sales performance, suppliers and historical sales insights from one dashboard.</p>
+                    </div>
+                </div>
+
+                <!----------------------------------------------- STAFF DASHBOARD --------------------------------------------->
+                <div id="staff-dashboard" class="hidden">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <p>Products to Handle</p>
+                            <h2>120</h2>
+                            <small>Products in catalogue</small>
+                        </div>
+                        <div class="stat-card">
+                            <p>Available Stock</p>
+                            <h2>2,450</h2>
+                            <small>Units available</small>
+                        </div>
+                    </div>
+
+                    <div class="content-card">
+                        <h3>Staff Work Area</h3>
+                        <p>Use the Products section to search for items and check their availability.</p>
+                        <p>Use the Sales section to record a sale and update the displayed stock.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-------------------------------------------------- PRODUCTS -------------------------------------------------------->
+            <section id="products" class="page">
+                <h2>Product Inventory</h2>
+                <p class="muted">Search and check product availability.</p>
+
+                <input type="text" id="product-search"
+                       placeholder="Search product..."
+                       onkeyup="searchProducts()">
+
+                <div class="content-card">
+                    <table id="product-table">
+                        <thead>
+                            <tr>
+                                <th>Product ID</th>
+                                <th>Product Name</th>
+                                <th>Category</th>
+                                <th>Stock</th>
+                                <th>Price</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>101</td><td>Wireless Mouse</td><td>Accessories</td>
+                                <td>5</td><td>₹450</td><td><span class="status low">Low Stock</span></td>
+                            </tr>
+                            <tr>
+                                <td>102</td><td>Keyboard</td><td>Accessories</td>
+                                <td>8</td><td>₹750</td><td><span class="status low">Low Stock</span></td>
+                            </tr>
+                            <tr>
+                                <td>103</td><td>USB Cable</td><td>Accessories</td>
+                                <td>40</td><td>₹150</td><td><span class="status good">Available</span></td>
+                            </tr>
+                            <tr>
+                                <td>104</td><td>Monitor</td><td>Electronics</td>
+                                <td>25</td><td>₹8500</td><td><span class="status good">Available</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!----------------------------------------------------- SALES ----------------------------------------------------------------->
+            <section id="sales" class="page">
+                <h2>Record a Sale</h2>
+                <p class="muted">Enter the product ID and quantity sold.</p>
+
+                <div class="content-card sale-form">
+                    <label for="sale-product">Product ID</label>
+                    <input type="number" id="sale-product" placeholder="Example: 101">
+
+                    <label for="sale-quantity">Quantity Sold</label>
+                    <input type="number" id="sale-quantity" min="1" placeholder="Enter quantity">
+
+                    <button onclick="recordSale()">Record Sale</button>
+                    <p id="sale-message" class="message"></p>
+                </div>
+
+                <div class="content-card">
+                    <h3>Recent Sales</h3>
+                    <table>
+                        <thead>
+                            <tr><th>Product</th><th>Quantity</th><th>Status</th></tr>
+                        </thead>
+                        <tbody id="recent-sales">
+                            <tr><td>USB Cable</td><td>2</td><td>Completed</td></tr>
+                            <tr><td>Monitor</td><td>1</td><td>Completed</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!--------------------------------------------------- SUPPLIERS ------------------------------------------------------->
+            <section id="suppliers" class="page">
+                <h2>Suppliers</h2>
+                <p class="muted">Supplier information for inventory management.</p>
+                <div class="content-card">
+                    <table>
+                        <thead>
+                            <tr><th>Supplier ID</th><th>Supplier Name</th><th>Contact</th><th>Supplies</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>S01</td><td>Tech World</td><td>9876543210</td><td>Electronics</td></tr>
+                            <tr><td>S02</td><td>Digital Hub</td><td>9876501234</td><td>Accessories</td></tr>
+                        </tbody>
+                    </table>
+                    <p class="muted note">These are demonstration records. Replace them with your DBMS sample records.</p>
+                </div>
+            </section>
+
+            <!--------------------------------------------------- DATABASE ------------------------------------------------------->
+            <section id="database" class="page">
+                <h2>Database Management</h2>
+                <p class="muted">An overview of the database used in StockSense.</p>
+
+                <div class="content-card">
+                    <h3>Database Tables</h3>
+                    <p>Products · Suppliers · Inventory · Sales</p>
+                    <p class="muted note">Add your actual ER diagram and relational schema here.</p>
+                </div>
+
+                <div class="content-card">
+                    <h3>SQL Queries and Outputs</h3>
+                    <p class="muted">Place at least five SQL queries with their actual output screenshots or tables here, as required by the project rubric.</p>
+                </div>
+            </section>
+
+            <!--------------------------------------------------- EDA / ANALYSIS ------------------------------------------------------->
+            <section id="analysis" class="page">
+                <h2>Sales Analytics (EDA)</h2>
+                <p class="muted">Insights from the Online Retail historical dataset.</p>
+
+                <div class="content-card">
+                    <h3>Dataset Information</h3>
+                    <p>Source: UCI Online Retail Dataset</p>
+                    <p>Records: 541,909 transaction rows</p>
+                    <p>Columns: 8</p>
+                    <p class="muted note">Historical sales data; this is separate from current inventory stock.</p>
+                </div>
+
+                <div class="content-card">
+                    <h3>EDA Charts and Insights</h3>
+                    <p>Add your four actual EDA charts here, each with a short insight below it.</p>
+                    <p class="muted note">Use the charts exported from your Colab notebook. Do not present these placeholders as actual results.</p>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
